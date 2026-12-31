@@ -28,6 +28,18 @@ resize_pane_down = "ctrl+shift+alt+down"
 resize_pane_up = "ctrl+shift+alt+up"
 resize_pane_right = "ctrl+shift+alt+right"
 
+[theme]
+# tmux のステータスバーと同じ Tokyo Night 系の配色
+name = "tokyo-night"
+
+# タブバー(1, 2, +)を tmux のウィンドウリストに合わせる。
+# herdr はタブの書式を変えられないため、丸い両端(ピル型)は再現できず色だけ揃える。
+[theme.custom]
+accent = "#7aa2f7"   # 選択中のタブの背景
+panel_bg = "reset"   # バーの背景はターミナルと同じにして見せない
+surface0 = "reset"   # 選択していないタブは背景なし
+overlay1 = "#a9b1d6" # 名前を付けたタブと + の文字色
+
 [ui]
 # エージェントの状態を色付きの点ではなく、形の違う記号で表示する
 status_indicators = "symbols"
