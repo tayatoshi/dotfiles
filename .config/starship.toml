@@ -1,132 +1,71 @@
-add_newline = true
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# tmuxのステータスバーと揃えたピル型(両端の丸とアイコンはNerd Fontが必要)
+# 表示するのは現在のディレクトリとgitの情報だけ
 format = """
-[┌─ ](bold green)$username\
-$hostname\
-$localip\
-$shlvl\
-$singularity\
-$kubernetes\
 $directory\
-$vcsh\
 $git_branch\
 $git_commit\
 $git_state\
-$git_metrics\
 $git_status\
-$hg_branch\
-$docker_context\
-$package\
-$cmake\
-$cobol\
-$container\
-$dart\
-$deno\
-$dotnet\
-$elixir\
-$elm\
-$erlang\
-$golang\
-$helm\
-$java\
-$julia\
-$kotlin\
-$lua\
-$nim\
-$nodejs\
-$ocaml\
-$perl\
-$php\
-$pulumi\
-$purescript\
-$python\
-$rlang\
-$red\
-$ruby\
-$rust\
-$scala\
-$swift\
-$terraform\
-$vlang\
-$vagrant\
-$zig\
-$nix_shell\
-$conda\
-$memory_usage\
-$aws\
-$gcloud\
-$openstack\
-$azure\
-$env_var\
-$crystal\
-$custom\
-$sudo\
-$cmd_duration\
 $line_break\
-$jobs\
-$status\
-$shell\
-[└](bold green)$character"""
+$character"""
 
-[username]
-style_user = "white bold"
-style_root = "green bold"
-format = "user: [$user]($style) "
-disabled = false
+add_newline = true
+# 大きいリポジトリのgit statusなどでタイムアウト警告が出にくいよう延長(デフォルト500ms)
+command_timeout = 2000
 
-[character]
-error_symbol = "[❯](bold red)"
-success_symbol = "[❯](bold green)"
+palette = "tokyonight"
+
+[palettes.tokyonight]
+blue = "#7aa2f7"
+purple = "#bb9af7"
+green = "#9ece6a"
+red = "#f7768e"
+yellow = "#e0af68"
+text = "#a9b1d6"
+gray = "#3b4261"
 
 [directory]
-format = "[$path]($style)[$read_only]($read_only_style) "
+format = "[\uE0B6](fg:blue)[\uF07B ](fg:black bg:blue)[ $path]($style)[$read_only]($read_only_style)[\uE0B4](fg:gray) "
+style = "fg:text bg:gray"
+read_only = " \uF023"
+read_only_style = "fg:red bg:gray"
 truncation_length = 4
 truncate_to_repo = false
 truncation_symbol = "…/"
-read_only = " "
-read_only_style = "red"
 
+# gitのピルはgit_branchで始まり、git_statusの右端の丸で閉じる
 [git_branch]
-symbol = " "
-style = "#a093c7"
+symbol = "\uE0A0 "
+format = "[\uE0B6](fg:purple)[$symbol](fg:black bg:purple)[ $branch]($style)"
+style = "fg:text bg:gray"
+
+# ブランチ上にいないとき(detached HEAD)だけコミットハッシュを表示
+[git_commit]
+format = "[ $hash$tag]($style)"
+style = "fg:text bg:gray"
+
+# rebaseやmergeの途中だけ表示
+[git_state]
+format = "[ $state( $progress_current/$progress_total)]($style)"
+style = "fg:red bg:gray"
 
 [git_status]
-format = '([\[$all_status$ahead_behind\]]($style) )'
-style = "red"
+format = "([$all_status$ahead_behind]($style))[\uE0B4](fg:gray)"
+style = "fg:yellow bg:gray"
+conflicted = " =${count}"
+stashed = " *${count}"
+deleted = " -${count}"
+renamed = " »${count}"
+modified = " !${count}"
+typechanged = " ~${count}"
+staged = " +${count}"
+untracked = " ?${count}"
+ahead = " ⇡${count}"
+behind = " ⇣${count}"
+diverged = " ⇡${ahead_count}⇣${behind_count}"
 
-[python]
-symbol = " "
-style = "yellow"
-pyenv_prefix = "pyenv "
-pyenv_version_name = true
-
-[rlang]
-symbol = "ﳒ "
-style = "blue"
-detect_extensions = ["R", "Rd", "Rmd", "Rproj", "Rsx"]
-detect_files = []
-
-[lua]
-symbol = " "
-style = "#EBCB8B"
-
-[nodejs]
-style = 'green'
-
-[julia]
-symbol = " "
-style = "#a093c7"
-
-[ruby]
-symbol = " "
-style = "red"
-
-[rust]
-symbol = " "
-style = "red"
-
-[golang]
-symbol = ' '
-
-[package]
-symbol = " "
-style = "208"
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
