@@ -11,7 +11,7 @@ export KEYTIMEOUT=1
 # 2. エリアス設定 (Aliases)
 # ==========================================
 alias vim='nvim'
-alias ls='ls -aG'
+alias ls='eza -a --icons=auto'
 alias cat='bat'
 alias top='htop'
 alias h='herdr'

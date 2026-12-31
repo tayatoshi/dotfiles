@@ -1,4 +1,5 @@
 brew 'bat'
+brew 'eza'
 brew 'fish'
 brew 'git'
 brew 'htop'
