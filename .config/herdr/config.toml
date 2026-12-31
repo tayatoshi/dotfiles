@@ -28,6 +28,13 @@ resize_pane_down = "ctrl+shift+alt+down"
 resize_pane_up = "ctrl+shift+alt+up"
 resize_pane_right = "ctrl+shift+alt+right"
 
+# サーバーを停止する(tmux kill-server 相当)。全ペインのプロセスが終了する。
+# タブやペインの配置は保存され、次に herdr を起動すると復元される。
+[[keys.command]]
+key = "prefix+d"
+type = "shell"
+command = "herdr server stop"
+
 [theme]
 # tmux のステータスバーと同じ Tokyo Night 系の配色
 name = "tokyo-night"
