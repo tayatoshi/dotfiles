@@ -103,3 +103,6 @@ fpath=(/Users/taya/.docker/completions $fpath)
 autoload -Uz compinit
 (( ${+_comps[docker]} )) || compinit
 # End of Docker CLI completions
+
+# Starship プロンプト
+eval "$(starship init zsh)"
