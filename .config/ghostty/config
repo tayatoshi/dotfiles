@@ -6,6 +6,11 @@ adjust-cell-height = 10%
 # フォントファミリー 
 # font-family = "BlexMono Nerd Font Mono"
 font-family = "Menlo"
+# 日本語フォント(Menlo にない文字に使われる)。線の太さが Menlo に近い W5 を使う
+font-family = "Hiragino Sans W5"
+# 太字も Menlo Bold に近い W7 に揃える
+font-family-bold = "Menlo"
+font-family-bold = "Hiragino Sans W7"
 
 # テーマ
 theme = TokyoNight Moon
