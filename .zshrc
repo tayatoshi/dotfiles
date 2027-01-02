@@ -57,27 +57,30 @@ fd() {
   fi
 }
 
-fdr() {
-  local ws_root
+# fdr はVSCodeの統合ターミナルでのみ定義
+if [[ "$TERM_PROGRAM" == "vscode" ]]; then
+  fdr() {
+    local ws_root
 
-  # 今VSCodeで開いているルートパスを取得（なければカレントディレクトリ）
-  if [ -n "$VSCODE_CWD" ]; then
-    ws_root="$VSCODE_CWD"
-  elif [ -n "$WORKSPACE_FOLDER" ]; then
-    ws_root="$WORKSPACE_FOLDER"
-  else
-    ws_root=$(pwd)
-  fi
+    # 今VSCodeで開いているルートパスを取得（なければカレントディレクトリ）
+    if [ -n "$VSCODE_CWD" ]; then
+      ws_root="$VSCODE_CWD"
+    elif [ -n "$WORKSPACE_FOLDER" ]; then
+      ws_root="$WORKSPACE_FOLDER"
+    else
+      ws_root=$(pwd)
+    fi
 
-  local dir
-  # VSCodeで開いているルート以下のフォルダのみをリストアップ（.gitやnode_modulesは除外して高速化）
-  dir=$(find "$ws_root" -type d -name '.git' -prune -o -type d -name 'node_modules' -prune -o -type d -print 2> /dev/null | fzf)
+    local dir
+    # VSCodeで開いているルート以下のフォルダのみをリストアップ（.gitやnode_modulesは除外して高速化）
+    dir=$(find "$ws_root" -type d -name '.git' -prune -o -type d -name 'node_modules' -prune -o -type d -print 2> /dev/null | fzf)
 
-  # フォルダが選択されたら、現在のVSCodeウィンドウで開き直す
-  if [ -n "$dir" ]; then
-    code -r "$dir"
-  fi
-}
+    # フォルダが選択されたら、現在のVSCodeウィンドウで開き直す
+    if [ -n "$dir" ]; then
+      code -r "$dir"
+    fi
+  }
+fi
 
 export PATH="$HOME/.local/bin:$PATH"
 # The following lines have been added by Docker Desktop to enable Docker CLI completions.
