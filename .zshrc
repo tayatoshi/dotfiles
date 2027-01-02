@@ -14,6 +14,7 @@ alias vim='nvim'
 alias ls='eza -a --icons=auto'
 alias cat='bat'
 alias top='htop'
+alias caf='~/dotfiles/shellscript/cafd.sh'
 
 # ==========================================
 # 3. Zsh オプション・機能拡張 (Zsh Options)
