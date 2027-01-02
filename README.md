@@ -9,7 +9,6 @@ macOS用のdotfilesです。
 | エディタ | Neovim（[LazyVim](https://www.lazyvim.org/)） |
 | ターミナル | Rex |
 | ウィンドウマネージャ | AeroSpace |
-| メニューバー管理 | [Thaw](https://www.getthaw.app/) |
 
 NeovimとRexのテーマはTokyoNightです。Starshipのプロンプトもそれに合わせた配色にしています。
 
