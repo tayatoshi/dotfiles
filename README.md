@@ -1,38 +1,96 @@
 dotfiles
 ========
-![ss01](/images/ss_01.png)
 
-This repository is my dotfiles.
+My dotfiles for macOS.
+
+| Role | Tool |
+| --- | --- |
+| Shell | zsh + [Starship](https://starship.rs/) |
+| Editor | Neovim ([LazyVim](https://www.lazyvim.org/)) |
+| Terminal | Ghostty |
+| Terminal multiplexer | Rex |
+| Window manager | AeroSpace |
+
+Neovim, Ghostty and Rex use the TokyoNight theme. The Starship prompt uses matching colors.
+
+Setup
+-------------
+```bash
+git clone https://github.com/tayatoshi/dotfiles.git
+cd dotfiles
+brew bundle --file=brew/Brewfile
+./shellscript/install_dotfiles.sh
+```
+
+`install_dotfiles.sh` only creates symlinks, and works from wherever the repository is cloned.
+If a real file or directory already exists at a target path, it is moved to `<path>.bak` before the link is created.
+
+`.zshrc`, `.latexmkrc` and `vscode/settings.json` are not linked by the script. To link `.zshrc`, run this from the repository root:
+```bash
+ln -s "$PWD/.zshrc" ~/.zshrc
+```
+
+These are not in the Brewfile and need to be installed separately: Starship (required by `.zshrc`), fzf (used by `fd` and `fdr`), Ghostty and Rex.
+
+Tools
+-------------
+### zsh
+- Aliases: `vim` → `nvim`, `ls` → `eza`, `cat` → `bat`, `top` → `htop`
+- `fd`: pick a directory with fzf and `cd` into it.
+- `fdr`: pick a directory with fzf and reopen it in the current VSCode window. Defined only in VSCode's integrated terminal.
+- The Starship prompt shows only the current directory and git status. It needs a Nerd Font for its icons.
 
 ### Neovim
-Based on [LazyVim](https://www.lazyvim.org/). The plugin manager is lazy.nvim.
-- tokyonight: color scheme
-- Telescope: fuzzy finder (LazyVim extra `editor.telescope`)
-- Plugin versions are pinned in `lazy-lock.json`.
+- Based on LazyVim. Plugins are managed by lazy.nvim, and their versions are pinned in `lazy-lock.json`.
 - Personal settings live in `lua/config/` (options, keymaps, autocmds) and `lua/plugins/`.
+- Python is formatted with ruff, and Lean is supported through lean.nvim.
 
-### fish
-- starship: for prompt on terminal.
-- Fonts
-    - hack nerd font
-    - ricty for powerline
+### Ghostty
+- The config is linked to `~/Library/Application Support/com.mitchellh.ghostty/config`.
+- `Cmd+arrow` moves between splits, `Cmd+Shift+arrow` resizes them, and `Cmd+W` closes one.
 
-### tmux
-- prefix is `Ctrl+t`.
-- Mouse is on. In Ghostty, hold `Shift` to select text natively.
-- Copy mode uses vi keys (`v` to select, `y` to copy via `pbcopy`). Dragging with the mouse also copies.
-- Inactive panes are shaded.
+### Rex
+Keys are set in `.config/rex/init.lua`. The theme can't be set there, so import it from `.config/rex/themes` in the app's settings.
+
+The prefix is `Ctrl+t`.
+
+| Key | Action |
+| --- | --- |
+| `prefix \|` / `prefix -` | Split right / down |
+| `prefix h/j/k/l`, `Cmd+arrow` | Move between panes |
+| `Cmd+Shift+arrow` | Resize pane |
+| `prefix z` / `prefix x` | Zoom / close pane |
+| `prefix c` / `prefix n` / `prefix p` | New / next / previous tab |
+| `prefix 1`–`9` | Go to tab |
+| `prefix b`, `Cmd+B` | Toggle sidebar |
+| `prefix [` | Copy mode |
+| `prefix r` | Reload config |
+
+### AeroSpace
+- `Alt+number` switches workspaces; `Alt+Shift+number` moves the window there and follows it.
+- `Alt+Tab` goes back and forth between the last two workspaces.
+
+| Workspace | App | Display |
+| --- | --- | --- |
+| `0` | (spare) | main |
+| `1:Rex` | Rex | main |
+| `2:Web` | Chrome | main |
+| `3:PDF` | Preview | main |
+| `4:Code` | VSCode | main |
+| `5:Music` | Spotify | built-in |
 
 ### Others
-- Ghostty: terminal emulator (theme: TokyoNight Moon, matches Neovim's tokyonight). Linked to `~/Library/Application Support/com.mitchellh.ghostty/config`.
-- Rex: terminal multiplexer. prefix is `Ctrl+t`; the sidebar toggles with `Ctrl+t b` or `Cmd+B`. Keys are in `.config/rex/init.lua`; import the theme from `.config/rex/themes` in the app's settings.
-- AeroSpace: tiling window manager.
-    - `Alt+number` switches workspaces; `Alt+Shift+number` moves the window there and follows it.
-    - Workspaces: `1:Rex`, `2:Web`, `3:PDF`, `4:Code`, `5:Music`. `0` is a spare with no apps assigned.
-    - `5:Music` is shown on the built-in display, the others on the main display.
-- lsd: Luxury ls command
+- `.latexmkrc`: latexmk settings, with Skim as the PDF previewer
+- `.Rprofile`: Japanese fonts for R plots
+- `shellscript/cafd.sh`: keeps the display awake with `caffeinate`
 
-Files:
+### Not in use now
+The install script still links the fish and tmux configs.
+- `.config/fish`: fish, my previous shell
+- `.tmux.conf`: tmux, replaced by Rex. The prefix and the main pane keys are the same.
+- `shellscript/ide`: splits the tmux window into an IDE-like layout
+
+Files
 -------------
     .
     ├── .Rprofile
@@ -43,33 +101,15 @@ Files:
     │   ├── nvim
     │   ├── rex
     │   └── starship.toml
-    ├── .gitignore
     ├── .latexmkrc
     ├── .tmux.conf
     ├── .zshrc
-    ├── README.md
     ├── brew
     │   └── Brewfile
-    └── shellscript
-        ├── cafd.sh
-        ├── ide
-        └── install_dotfiles.sh
-
-Usage:
--------------
-Symlink each file and folder with the following commands:
-```bash
-git clone https://github.com/tayatoshi/dotfiles.git
-cd dotfiles/shellscript
-chmod +x install_dotfiles.sh
-./install_dotfiles.sh
-```
-
-The script works from wherever the repository is cloned.
-If a real file or directory already exists at a target path, it is moved to `<path>.bak` before the link is created.
-
-`.zshrc` and `.latexmkrc` are not linked by the script. Link them manually if needed.
-
-Note:
--------------
-I have not yet set up automatic installation of packages in Homebrew.
+    ├── changelog.config.js
+    ├── shellscript
+    │   ├── cafd.sh
+    │   ├── ide
+    │   └── install_dotfiles.sh
+    └── vscode
+        └── settings.json
