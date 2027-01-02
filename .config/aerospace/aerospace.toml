@@ -59,6 +59,11 @@ run = "layout floating"
 if.app-id = "jp.naver.line.mac"
 run = "layout floating"
 
+# システム設定
+[[on-window-detected]]
+if.app-id = "com.apple.systempreferences"
+run = "layout floating"
+
 # --- キーバインド ---
 # alt = AeroSpace / cmd+矢印 = Ghostty の分割 / ctrl+t = herdr
 [mode.main.binding]
