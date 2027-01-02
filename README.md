@@ -49,8 +49,7 @@ Files:
     ├── .zshrc
     ├── README.md
     ├── brew
-    │   ├── Brewfile
-    │   └── brewlist.txt
+    │   └── Brewfile
     └── shellscript
         ├── cafd.sh
         ├── ide
