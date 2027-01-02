@@ -1,0 +1,107 @@
+# AeroSpace: i3 風のタイル型ウィンドウマネージャ
+# https://nikitabobko.github.io/AeroSpace/guide
+config-version = 2
+
+start-at-login = true
+automatically-unhide-macos-hidden-apps = false
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+default-root-container-layout = "tiles"
+default-root-container-orientation = "auto"
+accordion-padding = 30
+
+persistent-workspaces = ["0", "1", "2", "3", "4", "5"]
+on-focused-monitor-changed = ["move-mouse monitor-lazy-center"]
+
+[key-mapping]
+preset = "qwerty"
+
+[gaps]
+inner.horizontal = 10
+inner.vertical = 10
+outer.left = 10
+outer.bottom = 10
+outer.top = 10
+outer.right = 10
+
+# --- アプリの振り分け ---
+[[on-window-detected]]
+if.app-id = "com.mitchellh.ghostty"
+run = "move-node-to-workspace 1"
+
+[[on-window-detected]]
+if.app-id = "com.superlogical.rex"
+run = "move-node-to-workspace 1"
+
+[[on-window-detected]]
+if.app-id = "com.google.Chrome"
+run = "move-node-to-workspace 2"
+
+[[on-window-detected]]
+if.app-id = "com.microsoft.VSCode"
+run = "move-node-to-workspace 3"
+
+[[on-window-detected]]
+if.app-id = "com.anthropic.claudefordesktop"
+run = "move-node-to-workspace 4"
+
+[[on-window-detected]]
+if.app-id = "com.spotify.client"
+run = "move-node-to-workspace 3"
+
+[[on-window-detected]]
+if.app-id = "com.apple.finder"
+run = "layout floating"
+
+[[on-window-detected]]
+if.app-id = "com.apple.mail"
+run = "layout floating"
+
+[[on-window-detected]]
+if.app-id = "jp.naver.line.mac"
+run = "layout floating"
+
+# --- キーバインド ---
+# alt = AeroSpace / cmd+矢印 = Ghostty の分割 / ctrl+t = herdr
+[mode.main.binding]
+alt-h = "focus left"
+alt-j = "focus down"
+alt-k = "focus up"
+alt-l = "focus right"
+alt-shift-h = "move left"
+alt-shift-j = "move down"
+alt-shift-k = "move up"
+alt-shift-l = "move right"
+
+# 0 はアプリを割り当てない空きのワークスペース
+alt-0 = "workspace 0"
+alt-1 = "workspace 1"
+alt-2 = "workspace 2"
+alt-3 = "workspace 3"
+alt-4 = "workspace 4"
+alt-5 = "workspace 5"
+alt-shift-0 = "move-node-to-workspace 0"
+alt-shift-1 = "move-node-to-workspace 1"
+alt-shift-2 = "move-node-to-workspace 2"
+alt-shift-3 = "move-node-to-workspace 3"
+alt-shift-4 = "move-node-to-workspace 4"
+alt-shift-5 = "move-node-to-workspace 5"
+# 直前のワークスペースと往復
+alt-tab = "workspace-back-and-forth"
+
+alt-f = "fullscreen"
+alt-slash = "layout tiles accordion"
+alt-minus = "resize smart -50"
+alt-equal = "resize smart +50"
+
+alt-shift-semicolon = "mode service"
+
+[mode.service.binding]
+# 設定を再読み込みして戻る
+esc = ["reload-config", "mode main"]
+# レイアウトをリセット
+r = ["flatten-workspace-tree", "mode main"]
+# フローティングとタイルの切り替え
+f = ["layout floating tiling", "mode main"]

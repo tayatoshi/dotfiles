@@ -21,6 +21,7 @@ mkdir -p "$DIRCONFIG"
 link "$DOTFILES/.config/nvim"          "$DIRCONFIG/nvim"
 link "$DOTFILES/.config/fish"          "$DIRCONFIG/fish"
 link "$DOTFILES/.config/starship.toml" "$DIRCONFIG/starship.toml"
+link "$DOTFILES/.config/aerospace"     "$DIRCONFIG/aerospace"
 link "$DOTFILES/.config/herdr"         "$DIRCONFIG/herdr"
 # herdr デスクトップアプリ: ランタイムファイルが同居するためレイアウトだけをリンクする
 mkdir -p "$DIRCONFIG/herdr-app/layouts"
