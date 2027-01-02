@@ -65,7 +65,7 @@ if.app-id = "com.apple.systempreferences"
 run = "layout floating"
 
 # --- キーバインド ---
-# alt = AeroSpace / cmd+矢印 = Ghostty の分割 / ctrl+t = herdr
+# alt = AeroSpace / cmd+矢印 = Ghostty の分割 / ctrl+t = Rex
 [mode.main.binding]
 alt-h = "focus left"
 alt-j = "focus down"

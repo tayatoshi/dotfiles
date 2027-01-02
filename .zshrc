@@ -14,7 +14,6 @@ alias vim='nvim'
 alias ls='eza -a --icons=auto'
 alias cat='bat'
 alias top='htop'
-alias h='herdr'
 
 # ==========================================
 # 3. Zsh オプション・機能拡張 (Zsh Options)

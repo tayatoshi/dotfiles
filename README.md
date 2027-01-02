@@ -25,7 +25,8 @@ Based on [LazyVim](https://www.lazyvim.org/). The plugin manager is lazy.nvim.
 
 ### Others
 - Ghostty: terminal emulator (theme: TokyoNight Moon, matches Neovim's tokyonight). Linked to `~/Library/Application Support/com.mitchellh.ghostty/config`.
-- herdr: terminal workspace manager. prefix is `Ctrl+t`; the sidebar toggles with `Ctrl+t b` and hides completely when collapsed.
+- Rex: terminal multiplexer. prefix is `Ctrl+t`; the sidebar toggles with `Ctrl+t b`. Keys are in `.config/rex/init.lua`; import the theme from `.config/rex/themes` in the app's settings.
+- AeroSpace: tiling window manager. `Alt+number` switches workspaces.
 - lsd: Luxury ls command
 
 Files:
@@ -33,10 +34,11 @@ Files:
     .
     ├── .Rprofile
     ├── .config
+    │   ├── aerospace
     │   ├── fish
     │   ├── ghostty
-    │   ├── herdr
     │   ├── nvim
+    │   ├── rex
     │   └── starship.toml
     ├── .gitignore
     ├── .latexmkrc

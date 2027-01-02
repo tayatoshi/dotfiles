@@ -2,7 +2,7 @@
 -- https://www.superlogical.com/rex/docs/customize/keyboard-shortcuts
 -- 見た目(テーマ・フォントなど)はこのファイルでは設定できない
 
--- --- prefix (herdr / tmux と同じ ctrl+t) ---
+-- --- prefix (tmux と同じ ctrl+t) ---
 local prefix = "ctrl+t>"
 
 -- ctrl+t を 2 回で、プログラムに ctrl+t をそのまま送る
