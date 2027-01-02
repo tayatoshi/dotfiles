@@ -9,6 +9,7 @@ macOS用のdotfilesです。
 | エディタ | Neovim（[LazyVim](https://www.lazyvim.org/)） |
 | ターミナル | Rex |
 | ウィンドウマネージャ | AeroSpace |
+| ウィンドウの枠線 | [JankyBorders](https://github.com/FelixKratz/JankyBorders) |
 
 NeovimとRexのテーマはTokyoNightです。Starshipのプロンプトもそれに合わせた配色にしています。
 
@@ -77,6 +78,9 @@ prefixは `Ctrl+t` です。
 | `4:Code` | VSCode | メイン |
 | `5:Music` | Spotify | 内蔵 |
 
+### JankyBorders
+- アクティブウィンドウの枠線をRexのテーマの緑（`#c3e88d`）で表示する。設定は `.config/borders/bordersrc`。
+
 ### その他
 - `.latexmkrc`: latexmkの設定。PDFの表示にはSkimを使う。
 - `.Rprofile`: Rのグラフで日本語フォントを使うための設定
@@ -95,6 +99,7 @@ fish、Ghostty、tmuxの設定は、今もインストールスクリプトで�
     ├── .Rprofile
     ├── .config
     │   ├── aerospace
+    │   ├── borders
     │   ├── fish
     │   ├── ghostty
     │   ├── nvim

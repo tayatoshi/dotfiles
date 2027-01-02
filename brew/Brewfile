@@ -1,5 +1,6 @@
 brew 'bat'
 brew 'eza'
+brew 'felixkratz/formulae/borders', start_service: true
 brew 'fish'
 brew 'git'
 brew 'htop'

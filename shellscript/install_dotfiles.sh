@@ -22,6 +22,7 @@ link "$DOTFILES/.config/nvim"          "$DIRCONFIG/nvim"
 link "$DOTFILES/.config/fish"          "$DIRCONFIG/fish"
 link "$DOTFILES/.config/starship.toml" "$DIRCONFIG/starship.toml"
 link "$DOTFILES/.config/aerospace"     "$DIRCONFIG/aerospace"
+link "$DOTFILES/.config/borders"       "$DIRCONFIG/borders"
 link "$DOTFILES/.config/rex"           "$DIRCONFIG/rex"
 # Ghostty (macOS) は Application Support 配下の設定を読む
 GHOSTTY_DIR="$HOME/Library/Application Support/com.mitchellh.ghostty"
