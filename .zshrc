@@ -33,7 +33,7 @@ setopt nobeep
 
 # fzfの設定 (fzfコマンドが存在する場合のみ実行)
 if (( $+commands[fzf] )); then
-  source <(fzf --zsh)
+  FZF_CTRL_T_COMMAND= source <(fzf --zsh)  # Ctrl-Tの割り当てを無効化
 fi
 
 # ==========================================
