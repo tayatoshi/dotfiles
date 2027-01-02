@@ -62,6 +62,8 @@ prefixは `Ctrl+t` です。
 | `prefix c` / `prefix n` / `prefix p` | 新しいタブ / 次のタブ / 前のタブ |
 | `prefix 1`〜`9` | 番号のタブに移動 |
 | `prefix s` | セッションの一覧から切り替え |
+| `prefix g` | `hunk diff --watch` を右に開く / 閉じる |
+| `prefix f` | 小窓のシェルを開く / 閉じる |
 | `prefix b`、`Cmd+B` | サイドバーの表示切り替え |
 | `prefix [` | コピーモード |
 | `prefix r` | 設定の再読み込み |
