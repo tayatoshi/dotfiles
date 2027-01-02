@@ -14,3 +14,16 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.conceallevel = 0
   end,
 })
+
+-- 外部(Claude Codeなど)で変更されたファイルを2秒ごとに確認して読み込み直す
+-- 未保存の変更があるバッファは上書きされない
+local reload_timer = assert(vim.uv.new_timer())
+reload_timer:start(
+  2000,
+  2000,
+  vim.schedule_wrap(function()
+    if vim.fn.mode() == "n" and vim.fn.getcmdwintype() == "" then
+      vim.cmd("silent! checktime")
+    end
+  end)
+)
