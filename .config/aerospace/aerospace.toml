@@ -28,10 +28,6 @@ outer.right = 10
 
 # --- アプリの振り分け ---
 [[on-window-detected]]
-if.app-id = "com.mitchellh.ghostty"
-run = "move-node-to-workspace 1"
-
-[[on-window-detected]]
 if.app-id = "com.superlogical.rex"
 run = "move-node-to-workspace 1"
 
@@ -41,15 +37,15 @@ run = "move-node-to-workspace 2"
 
 [[on-window-detected]]
 if.app-id = "com.microsoft.VSCode"
-run = "move-node-to-workspace 3"
+run = "move-node-to-workspace 5"
 
 [[on-window-detected]]
-if.app-id = "com.anthropic.claudefordesktop"
-run = "move-node-to-workspace 4"
+if.app-id = "com.apple.Preview"
+run = "move-node-to-workspace 3"
 
 [[on-window-detected]]
 if.app-id = "com.spotify.client"
-run = "move-node-to-workspace 3"
+run = "move-node-to-workspace 4"
 
 [[on-window-detected]]
 if.app-id = "com.apple.finder"
