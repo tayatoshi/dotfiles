@@ -35,6 +35,9 @@ for i = 1, 9 do
   rex.bind(prefix .. i, "client.tab.goto", { index = i })
 end
 
+-- セッションの一覧から切り替え(tmux の prefix s と同じ)
+rex.bind(prefix .. "s", "session.switch")
+
 -- サイドバーの表示切り替え
 rex.bind(prefix .. "b", "client.sidebar.toggle")
 rex.bind("cmd+b", "client.sidebar.toggle")
