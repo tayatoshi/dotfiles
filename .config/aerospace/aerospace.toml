@@ -12,7 +12,7 @@ default-root-container-layout = "tiles"
 default-root-container-orientation = "auto"
 accordion-padding = 30
 
-persistent-workspaces = ["0", "1", "2", "3", "4", "5"]
+persistent-workspaces = ["0", "1:Rex", "2:Web", "3:PDF", "4:Music", "5:Code"]
 on-focused-monitor-changed = ["move-mouse monitor-lazy-center"]
 
 [key-mapping]
@@ -29,23 +29,23 @@ outer.right = 10
 # --- アプリの振り分け ---
 [[on-window-detected]]
 if.app-id = "com.superlogical.rex"
-run = "move-node-to-workspace 1"
+run = "move-node-to-workspace 1:Rex"
 
 [[on-window-detected]]
 if.app-id = "com.google.Chrome"
-run = "move-node-to-workspace 2"
+run = "move-node-to-workspace 2:Web"
 
 [[on-window-detected]]
 if.app-id = "com.microsoft.VSCode"
-run = "move-node-to-workspace 5"
+run = "move-node-to-workspace 5:Code"
 
 [[on-window-detected]]
 if.app-id = "com.apple.Preview"
-run = "move-node-to-workspace 3"
+run = "move-node-to-workspace 3:PDF"
 
 [[on-window-detected]]
 if.app-id = "com.spotify.client"
-run = "move-node-to-workspace 4"
+run = "move-node-to-workspace 4:Music"
 
 [[on-window-detected]]
 if.app-id = "com.apple.finder"
@@ -78,17 +78,17 @@ alt-shift-l = "move right"
 
 # 0 はアプリを割り当てない空きのワークスペース
 alt-0 = "workspace 0"
-alt-1 = "workspace 1"
-alt-2 = "workspace 2"
-alt-3 = "workspace 3"
-alt-4 = "workspace 4"
-alt-5 = "workspace 5"
+alt-1 = "workspace 1:Rex"
+alt-2 = "workspace 2:Web"
+alt-3 = "workspace 3:PDF"
+alt-4 = "workspace 4:Music"
+alt-5 = "workspace 5:Code"
 alt-shift-0 = "move-node-to-workspace --focus-follows-window 0"
-alt-shift-1 = "move-node-to-workspace --focus-follows-window 1"
-alt-shift-2 = "move-node-to-workspace --focus-follows-window 2"
-alt-shift-3 = "move-node-to-workspace --focus-follows-window 3"
-alt-shift-4 = "move-node-to-workspace --focus-follows-window 4"
-alt-shift-5 = "move-node-to-workspace --focus-follows-window 5"
+alt-shift-1 = "move-node-to-workspace --focus-follows-window 1:Rex"
+alt-shift-2 = "move-node-to-workspace --focus-follows-window 2:Web"
+alt-shift-3 = "move-node-to-workspace --focus-follows-window 3:PDF"
+alt-shift-4 = "move-node-to-workspace --focus-follows-window 4:Music"
+alt-shift-5 = "move-node-to-workspace --focus-follows-window 5:Code"
 # 直前のワークスペースと往復
 alt-tab = "workspace-back-and-forth"
 
