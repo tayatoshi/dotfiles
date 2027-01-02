@@ -22,7 +22,7 @@ brew bundle --file=brew/Brewfile
 ./shellscript/install_dotfiles.sh
 ```
 
-`install_dotfiles.sh` はシンボリックリンクを張るだけのスクリプトで、リポジトリをどこにcloneしても動きます。
+`install_dotfiles.sh` はシンボリックリンクを張るスクリプトで、リポジトリをどこにcloneしても動きます。`.claude/settings.json` だけはリンクせずにコピーします。
 リンク先に実体のファイルやディレクトリがある場合は、`<path>.bak` に退避してからリンクを張ります。
 
 `.zshrc`、`.latexmkrc`、`vscode/settings.json` はスクリプトではリンクされません。`.zshrc` をリンクするには、リポジトリのルートで次を実行します。
@@ -42,6 +42,15 @@ ln -s "$PWD/.zshrc" ~/.zshrc
 - `fd`: fzfでディレクトリを選んで `cd` する。
 - `fdr`: fzfでディレクトリを選び、今のVSCodeウィンドウで開き直す。VSCodeの統合ターミナルでのみ定義される。
 - Starshipのプロンプトには、現在のディレクトリとgitの情報だけを表示する。アイコンの表示にはNerd Fontが必要。
+- Claude Codeのステータスラインも同じ見た目にしている（`jq` が必要）。
+
+### Claude Code
+- `.claude/settings.json`: ステータスラインと、読み取りやコマンドの禁止リスト（`permissions.deny`）などの設定
+- ステータスラインは `~/dotfiles/shellscript/claude-statusline.sh` を呼ぶので、リポジトリは `~/dotfiles` に置く。
+- Claude Codeがこのファイルを書き換えるため、リンクではなくコピーする。`~/.claude/settings.json` を変えたら、リポジトリのルートで次を実行して取り込む。
+```bash
+cp ~/.claude/settings.json .claude/settings.json
+```
 
 ### Neovim
 - LazyVimがベース。プラグインはlazy.nvimで管理し、バージョンは `lazy-lock.json` で固定している。
@@ -100,6 +109,8 @@ fish、Ghostty、tmuxの設定は、今もインストールスクリプトで�
 -------------
     .
     ├── .Rprofile
+    ├── .claude
+    │   └── settings.json
     ├── .config
     │   ├── aerospace
     │   ├── borders
@@ -116,6 +127,7 @@ fish、Ghostty、tmuxの設定は、今もインストールスクリプトで�
     ├── changelog.config.js
     ├── shellscript
     │   ├── cafd.sh
+    │   ├── claude-statusline.sh
     │   ├── ide
     │   └── install_dotfiles.sh
     └── vscode

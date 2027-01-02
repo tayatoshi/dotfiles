@@ -23,6 +23,8 @@ purple = "#bb9af7"
 green = "#9ece6a"
 red = "#f7768e"
 yellow = "#e0af68"
+cyan = "#7dcfff"
+orange = "#ff9e64"
 text = "#a9b1d6"
 gray = "#3b4261"
 
@@ -69,3 +71,56 @@ diverged = " ⇡${ahead_count}⇣${behind_count}"
 [character]
 success_symbol = "[➜](bold green)"
 error_symbol = "[➜](bold red)"
+
+# --- Claude Code のステータスライン ---
+# shellscript/claude-statusline.sh から `starship statusline claude-code` で呼ぶ
+[profiles]
+claude-code = "$directory$git_branch$git_commit$git_state$git_status $claude_model$claude_context$claude_cost${env_var.CLAUDE_DURATION}$time"
+
+[claude_model]
+symbol = "\uF2DB "
+format = "[\uE0B6](fg:blue)[$symbol](fg:black bg:blue)[ $model]($style)[\uE0B4](fg:gray) "
+style = "fg:text bg:gray"
+
+# コンテキストの使用率。60%で黄、80%で赤
+[claude_context]
+symbol = "\uF0E4 "
+format = "[\uE0B6](fg:green)[$symbol](fg:black bg:green)[ $gauge $percentage]($style)[\uE0B4](fg:gray) "
+gauge_width = 10
+
+[[claude_context.display]]
+threshold = 0.0
+style = "fg:text bg:gray"
+hidden = false
+
+[[claude_context.display]]
+threshold = 60.0
+style = "fg:yellow bg:gray"
+hidden = false
+
+[[claude_context.display]]
+threshold = 80.0
+style = "fg:red bg:gray"
+hidden = false
+
+[claude_cost]
+symbol = "\uF155 "
+format = "[\uE0B6](fg:yellow)[$symbol](fg:black bg:yellow)[ $cost]($style)[\uE0B4](fg:gray) "
+
+[[claude_cost.display]]
+threshold = 0.0
+style = "fg:text bg:gray"
+hidden = false
+
+# セッションの経過時間。値は claude-statusline.sh が渡す
+[env_var.CLAUDE_DURATION]
+symbol = "\uF252 "
+format = "[\uE0B6](fg:orange)[$symbol](fg:black bg:orange)[ $env_value]($style)[\uE0B4](fg:gray) "
+style = "fg:text bg:gray"
+
+# 現在時刻
+[time]
+disabled = false
+time_format = "%H:%M"
+format = "[\uE0B6](fg:cyan)[\uF017 ](fg:black bg:cyan)[ $time]($style)[\uE0B4](fg:gray)"
+style = "fg:text bg:gray"
