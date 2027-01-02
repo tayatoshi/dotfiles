@@ -1,19 +1,18 @@
 dotfiles
 ========
 
-My dotfiles for macOS.
+macOS用のdotfilesです。
 
-| Role | Tool |
+| 役割 | ツール |
 | --- | --- |
-| Shell | zsh + [Starship](https://starship.rs/) |
-| Editor | Neovim ([LazyVim](https://www.lazyvim.org/)) |
-| Terminal | Ghostty |
-| Terminal multiplexer | Rex |
-| Window manager | AeroSpace |
+| シェル | zsh + [Starship](https://starship.rs/) |
+| エディタ | Neovim（[LazyVim](https://www.lazyvim.org/)） |
+| ターミナル | Rex |
+| ウィンドウマネージャ | AeroSpace |
 
-Neovim, Ghostty and Rex use the TokyoNight theme. The Starship prompt uses matching colors.
+NeovimとRexのテーマはTokyoNightです。Starshipのプロンプトもそれに合わせた配色にしています。
 
-Setup
+セットアップ
 -------------
 ```bash
 git clone https://github.com/tayatoshi/dotfiles.git
@@ -22,75 +21,75 @@ brew bundle --file=brew/Brewfile
 ./shellscript/install_dotfiles.sh
 ```
 
-`install_dotfiles.sh` only creates symlinks, and works from wherever the repository is cloned.
-If a real file or directory already exists at a target path, it is moved to `<path>.bak` before the link is created.
+`install_dotfiles.sh` はシンボリックリンクを張るだけのスクリプトで、リポジトリをどこにcloneしても動きます。
+リンク先に実体のファイルやディレクトリがある場合は、`<path>.bak` に退避してからリンクを張ります。
 
-`.zshrc`, `.latexmkrc` and `vscode/settings.json` are not linked by the script. To link `.zshrc`, run this from the repository root:
+`.zshrc`、`.latexmkrc`、`vscode/settings.json` はスクリプトではリンクされません。`.zshrc` をリンクするには、リポジトリのルートで次を実行します。
 ```bash
 ln -s "$PWD/.zshrc" ~/.zshrc
 ```
 
-These are not in the Brewfile and need to be installed separately: Starship (required by `.zshrc`), fzf (used by `fd` and `fdr`), Ghostty and Rex.
+次のものはBrewfileに入っていないので、別途インストールが必要です。
+- Starship（`.zshrc` で使用）
+- fzf（`fd` と `fdr` で使用）
+- Rex
 
-Tools
+ツール
 -------------
 ### zsh
-- Aliases: `vim` → `nvim`, `ls` → `eza`, `cat` → `bat`, `top` → `htop`
-- `fd`: pick a directory with fzf and `cd` into it.
-- `fdr`: pick a directory with fzf and reopen it in the current VSCode window. Defined only in VSCode's integrated terminal.
-- The Starship prompt shows only the current directory and git status. It needs a Nerd Font for its icons.
+- エイリアス: `vim` → `nvim`、`ls` → `eza`、`cat` → `bat`、`top` → `htop`
+- `fd`: fzfでディレクトリを選んで `cd` する。
+- `fdr`: fzfでディレクトリを選び、今のVSCodeウィンドウで開き直す。VSCodeの統合ターミナルでのみ定義される。
+- Starshipのプロンプトには、現在のディレクトリとgitの情報だけを表示する。アイコンの表示にはNerd Fontが必要。
 
 ### Neovim
-- Based on LazyVim. Plugins are managed by lazy.nvim, and their versions are pinned in `lazy-lock.json`.
-- Personal settings live in `lua/config/` (options, keymaps, autocmds) and `lua/plugins/`.
-- Python is formatted with ruff, and Lean is supported through lean.nvim.
-
-### Ghostty
-- The config is linked to `~/Library/Application Support/com.mitchellh.ghostty/config`.
-- `Cmd+arrow` moves between splits, `Cmd+Shift+arrow` resizes them, and `Cmd+W` closes one.
+- LazyVimがベース。プラグインはlazy.nvimで管理し、バージョンは `lazy-lock.json` で固定している。
+- 個人の設定は `lua/config/`（オプション、キーマップ、autocmd）と `lua/plugins/` にある。
+- Pythonはruffで整形する。Leanはlean.nvimで対応している。
 
 ### Rex
-Keys are set in `.config/rex/init.lua`. The theme can't be set there, so import it from `.config/rex/themes` in the app's settings.
+キー設定は `.config/rex/init.lua` にあります。テーマはこのファイルでは設定できないので、アプリの設定画面で `.config/rex/themes` から読み込みます。
 
-The prefix is `Ctrl+t`.
+prefixは `Ctrl+t` です。
 
-| Key | Action |
+| キー | 動作 |
 | --- | --- |
-| `prefix \|` / `prefix -` | Split right / down |
-| `prefix h/j/k/l`, `Cmd+arrow` | Move between panes |
-| `Cmd+Shift+arrow` | Resize pane |
-| `prefix z` / `prefix x` | Zoom / close pane |
-| `prefix c` / `prefix n` / `prefix p` | New / next / previous tab |
-| `prefix 1`–`9` | Go to tab |
-| `prefix b`, `Cmd+B` | Toggle sidebar |
-| `prefix [` | Copy mode |
-| `prefix r` | Reload config |
+| `prefix \|` / `prefix -` | 右 / 下に分割 |
+| `prefix h/j/k/l`、`Cmd+矢印` | ペインを移動 |
+| `Cmd+Shift+矢印` | ペインのサイズを変更 |
+| `prefix z` / `prefix x` | ペインをズーム / 閉じる |
+| `prefix c` / `prefix n` / `prefix p` | 新しいタブ / 次のタブ / 前のタブ |
+| `prefix 1`〜`9` | 番号のタブに移動 |
+| `prefix b`、`Cmd+B` | サイドバーの表示切り替え |
+| `prefix [` | コピーモード |
+| `prefix r` | 設定の再読み込み |
 
 ### AeroSpace
-- `Alt+number` switches workspaces; `Alt+Shift+number` moves the window there and follows it.
-- `Alt+Tab` goes back and forth between the last two workspaces.
+- `Alt+数字` でワークスペースを切り替える。`Alt+Shift+数字` でウィンドウを送り、一緒に移動する。
+- `Alt+Tab` で直前のワークスペースと往復する。
 
-| Workspace | App | Display |
+| ワークスペース | アプリ | ディスプレイ |
 | --- | --- | --- |
-| `0` | (spare) | main |
-| `1:Rex` | Rex | main |
-| `2:Web` | Chrome | main |
-| `3:PDF` | Preview | main |
-| `4:Code` | VSCode | main |
-| `5:Music` | Spotify | built-in |
+| `0` | （空き） | メイン |
+| `1:Rex` | Rex | メイン |
+| `2:Web` | Chrome | メイン |
+| `3:PDF` | プレビュー | メイン |
+| `4:Code` | VSCode | メイン |
+| `5:Music` | Spotify | 内蔵 |
 
-### Others
-- `.latexmkrc`: latexmk settings, with Skim as the PDF previewer
-- `.Rprofile`: Japanese fonts for R plots
-- `shellscript/cafd.sh`: keeps the display awake with `caffeinate`
+### その他
+- `.latexmkrc`: latexmkの設定。PDFの表示にはSkimを使う。
+- `.Rprofile`: Rのグラフで日本語フォントを使うための設定
+- `shellscript/cafd.sh`: `caffeinate` でディスプレイのスリープを防ぐ。
 
-### Not in use now
-The install script still links the fish and tmux configs.
-- `.config/fish`: fish, my previous shell
-- `.tmux.conf`: tmux, replaced by Rex. The prefix and the main pane keys are the same.
-- `shellscript/ide`: splits the tmux window into an IDE-like layout
+### 今は使っていないもの
+fish、Ghostty、tmuxの設定は、今もインストールスクリプトでリンクされます。
+- `.config/fish`: 以前使っていたシェル
+- `.config/ghostty`: 以前使っていたターミナル。Rexに移行した。リンク先は `~/Library/Application Support/com.mitchellh.ghostty/config`。
+- `.tmux.conf`: tmuxの設定。Rexに移行した。prefixと主なペイン操作のキーはRexと同じ。
+- `shellscript/ide`: tmuxのウィンドウをIDE風に分割する。
 
-Files
+ファイル構成
 -------------
     .
     ├── .Rprofile
