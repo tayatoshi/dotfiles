@@ -37,6 +37,7 @@ end
 
 -- サイドバーの表示切り替え
 rex.bind(prefix .. "b", "client.sidebar.toggle")
+rex.bind("cmd+b", "client.sidebar.toggle")
 
 -- --- Ghostty と同じキー(Rex の既定を上書き) ---
 for _, dir in ipairs({ "left", "right", "up", "down" }) do
