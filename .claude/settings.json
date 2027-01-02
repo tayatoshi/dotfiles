@@ -36,6 +36,10 @@
       "Read(~/.aws/**)",
       "Read(~/.ssh/**)",
       "Read(~/Downloads/**)"
+    ],
+    "ask": [
+      "Bash(git -C * push *)",
+      "Bash(git push *)"
     ]
   }
 }
